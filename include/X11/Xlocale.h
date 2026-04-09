@@ -32,6 +32,12 @@ from The Open Group.
 #include <X11/Xfuncproto.h>
 #include <X11/Xosdefs.h>
 
+#if defined(__ANDROID__) && defined(__has_include_next)
+# if __has_include_next(<xlocale.h>)
+#  include_next <xlocale.h>
+# endif
+#endif
+
 #include <locale.h>
 
 #endif /* _X11_XLOCALE_H_ */
